@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Listening - Dinosaur Museum</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Thư viện chụp ảnh màn hình -->
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            scroll-behavior: smooth;
+            background-color: #f8fafc;
+        }
+        
+        .hidden { display: none; }
+        
+        /* Trạng thái đúng/sai */
+        .correct { 
+            color: #059669 !important; 
+            font-weight: 700; 
+            border-bottom: 2px solid #10b981 !important; 
+            background-color: #f0fdf4 !important;
+            border-radius: 4px;
+        }
+        
+        .incorrect { 
+            color: #dc2626 !important; 
+            border-bottom: 2px solid #ef4444 !important; 
+            background-color: #fef2f2 !important;
+            border-radius: 4px;
+        }
+        
+        .highlight { 
+            background-color: #fef08a; 
+            padding: 2px 6px; 
+            border-radius: 6px; 
+            font-weight: 600; 
+            color: #854d0e;
+            box-shadow: inset 0 -2px 0 rgba(0,0,0,0.05);
+        }
+        
+        .practice-input {
+            border-bottom: 2px solid #e2e8f0;
+            outline: none;
+            text-align: center;
+            width: 220px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 600;
+            background-color: transparent;
+        }
+        
+        .practice-input:focus:not(:disabled) { 
+            border-bottom-color: #3b82f6; 
+            background-color: #eff6ff;
+            transform: translateY(-1px);
+        }
+
+        .practice-input:disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+            background-color: #f1f5f9;
+        }
+
+        .name-input {
+            border: 2px solid #e2e8f0;
+            outline: none;
+            padding: 0.75rem 1rem;
+            border-radius: 1rem;
+            width: 100%;
+            max-width: 400px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .name-input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+        }
+
+        .animate-reveal { 
+            animation: reveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; 
+        }
+        
+        @keyframes reveal { 
+            from { opacity: 0; transform: translateY(20px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
+        .question-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .question-card:hover:not(.locked) {
+            transform: translateX(4px);
+        }
+
+        .locked {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        /* Style cho vùng báo cáo để chụp ảnh đẹp */
+        #report-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 2rem;
+            border: 2px solid #3b82f6;
+            text-align: center;
+            max-width: 450px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="text-slate-800 pb-20 selection:bg-blue-100">
+
+    <!-- Thanh Điều khiển Floating -->
+    <div class="glass-panel sticky top-0 z-50 shadow-sm px-6 py-4">
+        <div class="max-w-4xl mx-auto flex items-center justify-between gap-6">
+            <div class="flex items-center gap-4">
+                <div class="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-lg shadow-blue-200 transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    </svg>
+                </div>
+                <div>
+                    <h2 class="text-sm font-bold text-slate-900 tracking-tight uppercase">IELTS Listening Practice</h2>
+                    <p class="text-xs text-slate-500 font-medium italic">The Dinosaur Museum</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-2">
+                <a href="https://drive.google.com/file/d/1yPlKi2HVcxy9bj94xiJS5s0BYB-SPo4P/view?usp=sharing" 
+                   target="_blank" 
+                   class="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-xl font-bold transition-all shadow-lg active:scale-95 group">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z" />
+                        <path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z" />
+                    </svg>
+                    <span>Nghe trên Drive</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <main class="max-w-3xl mx-auto px-6 pt-12">
+        <!-- Tiêu đề -->
+        <div class="text-center mb-12">
+            <span class="text-blue-600 font-bold text-sm tracking-[0.2em] uppercase">Cambridge IELTS 8</span>
+            <h1 class="text-4xl font-extrabold text-slate-900 mt-2 mb-4 italic">The Dinosaur Museum</h1>
+            <div class="h-1.5 w-24 bg-blue-600 mx-auto rounded-full"></div>
+        </div>
+
+        <!-- Nhập tên học viên -->
+        <div class="bg-white border border-slate-200 p-8 rounded-[2rem] shadow-sm mb-12 flex flex-col items-center gap-4">
+            <label for="student-name" class="text-slate-900 font-bold uppercase text-xs tracking-widest">Tên học viên:</label>
+            <input type="text" id="student-name" placeholder="Vui lòng nhập họ và tên để mở khóa bài làm..." class="name-input text-center" oninput="toggleLockState()">
+            <p id="lock-notice" class="text-xs text-red-500 font-semibold italic">Bạn cần nhập tên trước khi bắt đầu điền đáp án.</p>
+        </div>
+
+        <!-- Hướng dẫn -->
+        <div class="bg-white border border-slate-200 p-8 rounded-[2rem] shadow-sm mb-12 relative overflow-hidden">
+            <h3 class="text-blue-900 font-extrabold uppercase text-xs tracking-widest mb-3 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+                </svg>
+                Exercise 01: Questions 11-15
+            </h3>
+            <p class="text-slate-600 leading-relaxed italic">Complete the sentences below. Write <strong class="text-slate-900 font-bold">NO MORE THAN TWO WORDS AND/OR A NUMBER</strong> for each answer.</p>
+        </div>
+        
+        <!-- Bài tập -->
+        <div id="section-practice" class="space-y-6 animate-reveal">
+            <div id="questions-container" class="bg-white p-8 md:p-10 rounded-[2.5rem] border border-slate-200 shadow-sm space-y-10 locked">
+                <div class="space-y-12">
+                    <div class="question-card flex flex-col md:flex-row items-baseline gap-4">
+                        <span class="flex-shrink-0 w-8 h-8 bg-slate-900 text-white flex items-center justify-center rounded-lg font-bold text-sm shadow-sm">11</span>
+                        <div class="text-lg font-medium text-slate-700 leading-relaxed">
+                            The museum closes at <input type="text" id="ans-11" placeholder="......" class="practice-input focus:placeholder-transparent" disabled> pm on Mondays.
+                        </div>
+                    </div>
+
+                    <div class="question-card flex flex-col md:flex-row items-baseline gap-4">
+                        <span class="flex-shrink-0 w-8 h-8 bg-slate-900 text-white flex items-center justify-center rounded-lg font-bold text-sm shadow-sm">12</span>
+                        <div class="text-lg font-medium text-slate-700 leading-relaxed">
+                            The museum is not open on <input type="text" id="ans-12" placeholder="......" class="practice-input w-[280px] focus:placeholder-transparent" disabled>
+                        </div>
+                    </div>
+
+                    <div class="question-card flex flex-col md:flex-row items-baseline gap-4">
+                        <span class="flex-shrink-0 w-8 h-8 bg-slate-900 text-white flex items-center justify-center rounded-lg font-bold text-sm shadow-sm">13</span>
+                        <div class="text-lg font-medium text-slate-700 leading-relaxed">
+                            School groups are met by tour guides in the <input type="text" id="ans-13" placeholder="......" class="practice-input w-[260px] focus:placeholder-transparent" disabled>
+                        </div>
+                    </div>
+
+                    <div class="question-card flex flex-col md:flex-row items-baseline gap-4">
+                        <span class="flex-shrink-0 w-8 h-8 bg-slate-900 text-white flex items-center justify-center rounded-lg font-bold text-sm shadow-sm">14</span>
+                        <div class="text-lg font-medium text-slate-700 leading-relaxed">
+                            The whole visit takes 90 minutes, including <input type="text" id="ans-14" placeholder="......" class="practice-input w-[100px] focus:placeholder-transparent" disabled> minutes for the guided tour.
+                        </div>
+                    </div>
+
+                    <div class="question-card flex flex-col md:flex-row items-baseline gap-4">
+                        <span class="flex-shrink-0 w-8 h-8 bg-slate-900 text-white flex items-center justify-center rounded-lg font-bold text-sm shadow-sm">15</span>
+                        <div class="text-lg font-medium text-slate-700 leading-relaxed">
+                            There are <input type="text" id="ans-15" placeholder="......" class="practice-input w-[260px] focus:placeholder-transparent" disabled> behind the museum where students can have lunch.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center pt-8 border-t border-slate-100 gap-6">
+                    <button onclick="checkPracticeAnswers()" id="submit-btn" class="bg-blue-600 hover:bg-blue-700 text-white px-12 py-4 rounded-2xl font-bold shadow-xl shadow-blue-100 transition-all hover:-translate-y-0.5 active:translate-y-0 uppercase tracking-widest text-sm disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                        Nộp bài & Kiểm tra
+                    </button>
+                    
+                    <!-- Vùng hiển thị điểm và nút tải báo cáo -->
+                    <div id="result-container" class="hidden flex flex-col items-center gap-4 w-full animate-reveal">
+                        <!-- Thẻ báo cáo sẽ chụp ảnh -->
+                        <div id="report-card" class="bg-white p-6 rounded-2xl border-2 border-blue-600 shadow-xl">
+                            <h4 class="text-blue-600 font-extrabold text-sm uppercase tracking-widest mb-1">Báo Cáo Kết Quả</h4>
+                            <p class="text-slate-900 font-bold text-lg mb-0 italic">The Dinosaur Museum</p>
+                            <div class="h-px bg-slate-100 w-full my-4"></div>
+                            <div id="report-student-name" class="text-slate-800 font-extrabold text-xl mb-2">Học viên: ...</div>
+                            <div id="practice-score-display" class="text-6xl font-black text-blue-600 my-4">0/5</div>
+                            <div class="text-slate-500 text-xs font-medium bg-slate-50 py-2 px-4 rounded-full inline-block" id="current-date-display">Ngày: --/--/----</div>
+                        </div>
+
+                        <button onclick="downloadReport()" class="flex items-center gap-2 bg-slate-900 hover:bg-black text-white px-8 py-3 rounded-xl font-bold transition-all shadow-lg active:scale-95 text-xs uppercase tracking-widest">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                            </svg>
+                            Tải báo cáo kết quả (Ảnh)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review & Transcript -->
+            <div id="practice-review" class="hidden animate-reveal pb-20">
+                <div class="bg-slate-900 p-8 md:p-12 rounded-[2.5rem] shadow-2xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full -mr-32 -mt-32"></div>
+                    <h3 class="text-xl font-extrabold text-white mb-8 flex items-center gap-3 relative z-10 uppercase tracking-wide">
+                        <span class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z" />
+                            </svg>
+                        </span>
+                        Transcript & Giải thích
+                    </h3>
+                    <div class="text-slate-300 leading-relaxed space-y-8 text-lg font-medium italic relative z-10 text-justify">
+                        <p>Hello, and thank you for asking me to your teachers' meeting to talk about the Dinosaur Museum and to tell you a bit about what you can do with your students there.</p>
+                        <p>Well, let me give you some of the basic information first. In regards to opening hours, we're open every day of the week from 9.00 am to 8.00 pm except on Mondays when we <span class="highlight">close at 1.30 pm (Q11)</span>. And, in fact the only day in the year when we're closed is on the <span class="highlight">25th of December (Q12)</span>.</p>
+                        <p>You can book a guided tour for your school group any time that we're open. If you bring a school group to the museum, when you arrive we ask you to remain with your group in the <span class="highlight">car park (Q13)</span>. One or more of the tour guides will welcome you there and brief you about what the tour will be about. We do this there because our entrance is quite small and we really haven't got much room for briefing groups in the exhibition area.</p>
+                        <p>As far as the amount of time you'll need goes, if you bring a school group you should plan on allowing a minimum of 90 minutes for the visit. This allows 15 minutes to get on and off the coach, <span class="highlight">45 minutes (Q14)</span> for the guided tour and 30 minutes for after-tour activities.</p>
+                        <p>If you're going to have lunch at the museum you will, of course, have to allow more time. There are two cafes in the museum, with seating for 80 people. If you want to eat there you'll need to reserve some seating, as they can get quite crowded at lunch time. Then outside the museum at the back there are <span class="highlight">tables (Q15)</span>, and students can bring their own lunch and eat it there in the open air.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const practiceKeys = {
+            "ans-11": ["1.30", "1:30"],
+            "ans-12": ["25 december", "christmas day", "25th of december"],
+            "ans-13": ["car park", "parking lot", "car-park"],
+            "ans-14": ["45"],
+            "ans-15": ["tables", "some tables"]
+        };
+
+        // Hàm kiểm tra trạng thái khóa bài
+        function toggleLockState() {
+            const name = document.getElementById('student-name').value.trim();
+            const container = document.getElementById('questions-container');
+            const inputs = document.querySelectorAll('.practice-input');
+            const submitBtn = document.getElementById('submit-btn');
+            const notice = document.getElementById('lock-notice');
+
+            if (name.length > 0) {
+                container.classList.remove('locked');
+                inputs.forEach(input => input.disabled = false);
+                submitBtn.disabled = false;
+                notice.classList.add('hidden');
+            } else {
+                container.classList.add('locked');
+                inputs.forEach(input => input.disabled = true);
+                submitBtn.disabled = true;
+                notice.classList.remove('hidden');
+            }
+        }
+
+        function checkPracticeAnswers() {
+            let score = 0;
+            const studentName = document.getElementById('student-name').value.trim();
+            
+            if (!studentName) {
+                alert("Vui lòng nhập tên học viên trước khi nộp bài!");
+                return;
+            }
+
+            for (let id in practiceKeys) {
+                const el = document.getElementById(id);
+                const user = el.value.trim().toLowerCase();
+                const isCorrect = practiceKeys[id].some(k => user === k.toLowerCase());
+                
+                el.classList.toggle('correct', isCorrect);
+                el.classList.toggle('incorrect', !isCorrect && user !== "");
+                if (isCorrect) score++;
+            }
+            
+            // Cập nhật tên học viên lên báo cáo
+            document.getElementById('report-student-name').innerText = `Học viên: ${studentName}`;
+            
+            // Cập nhật điểm
+            const scoreDisplay = document.getElementById('practice-score-display');
+            scoreDisplay.innerText = `${score}/5`;
+            
+            // Cập nhật ngày tháng
+            const dateDisplay = document.getElementById('current-date-display');
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('vi-VN', { 
+                day: '2-digit', 
+                month: '2-digit', 
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            dateDisplay.innerText = `Ngày làm bài: ${dateStr}`;
+            
+            // Hiển thị khung kết quả
+            document.getElementById('result-container').classList.remove('hidden');
+            document.getElementById('practice-review').classList.remove('hidden');
+            
+            setTimeout(() => {
+                document.getElementById('result-container').scrollIntoView({ behavior: 'smooth' });
+            }, 300);
+        }
+
+        // Hàm tải ảnh báo cáo
+        function downloadReport() {
+            const reportEl = document.getElementById('report-card');
+            const studentName = document.getElementById('student-name').value.trim().replace(/\s+/g, '_') || "Hoc_vien";
+            
+            // Chụp phần thẻ báo cáo
+            html2canvas(reportEl, {
+                backgroundColor: '#ffffff',
+                scale: 2 // Tăng chất lượng ảnh
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `Ket_qua_${studentName}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        }
+    </script>
+</body>
+</html>
